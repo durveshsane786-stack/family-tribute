@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Tribute</title>
+  <meta name="description" content="A heartfelt tribute to Aai, Matoshree, Swati Mavshi, and Neha Mavshi — the pillars of my life." />
+  <meta property="og:title" content="For My Family — A Heartfelt Tribute" />
+  <meta property="og:description" content="Dedicated with endless love to Aai, Matoshree, Swati Mavshi, and Neha Mavshi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2324161D' stroke='%23F3D19C' stroke-width='3'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23F3D19C'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Great Vibes, Lora & Tiro Devanagari Marathi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP CHAMPAGNE-GOLD READING PROGRESS BAR -->
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- FLOATING SIDE NAVIGATION DOTS -->
+  <nav class="chapter-nav" id="chapterNav" aria-label="Chapter Navigation">
+    <a href="#heroSection" class="chapter-dot active" data-target="heroSection" aria-label="Home">
+      <span class="dot-label">Home</span>
+    </a>
+    <a href="#aai" class="chapter-dot" data-target="aai" aria-label="Aai">
+      <span class="dot-label">आई</span>
+    </a>
+    <a href="#matoshree" class="chapter-dot" data-target="matoshree" aria-label="Matoshree">
+      <span class="dot-label">मातोश्री</span>
+    </a>
+    <a href="#swati-mavshi" class="chapter-dot" data-target="swati-mavshi" aria-label="Swati Mavshi">
+      <span class="dot-label">स्वाती मावशी</span>
+    </a>
+    <a href="#neha-mavshi" class="chapter-dot" data-target="neha-mavshi" aria-label="Neha Mavshi">
+      <span class="dot-label">नेहा मावशी</span>
+    </a>
+    <a href="#memories" class="chapter-dot" data-target="memories" aria-label="Memories">
+      <span class="dot-label">Memories</span>
+    </a>
+  </nav>
+
+  <!-- Background Audio (keep your working filename here) -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 1. CURTAIN REVEAL INTRO OVERLAY -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div class="seal-wrapper" id="sealWrapper">
+      <p class="seal-eyebrow">For My Family</p>
+      <button class="wax-seal" id="openBtn" aria-label="Open Tribute">
+        <span class="seal-heart">♥</span>
+        <span class="seal-text">Click to Open</span>
+      </button>
+      <p class="seal-hint">Sound turns on automatically ♪</p>
+    </div>
+  </div>
+
+  <!-- 2. TOP-RIGHT CONTROLS: THEME TOGGLE + MUSIC MINI-PLAYER -->
+  <div class="top-controls">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch ambient theme" title="Switch Plum / Royal Rose theme">
+      <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="music-player-wrap" id="musicPlayerWrap">
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle background music" title="Play / Pause Music">
+        <span class="visualizer" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span class="music-label" id="musicLabel">Play Music</span>
+      </button>
+
+      <div class="music-drawer" id="musicDrawer" aria-label="Audio controls">
+        <span class="song-title" id="songTitle">Family Melody ♪</span>
+        <input
+          type="range"
+          id="volumeSlider"
+          class="volume-slider"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.35"
+          aria-label="Music volume"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="heroSection">
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Celestial halo rings & soft bokeh -->
+    <div class="aura-layer" aria-hidden="true">
+      <div class="bokeh-orb orb-1"></div>
+      <div class="bokeh-orb orb-2"></div>
+      <div class="bokeh-orb orb-3"></div>
+
+      <div class="halo-ring ring-1">
+        <span class="orbit-dot"></span>
+      </div>
+      <div class="halo-ring ring-2">
+        <span class="orbit-dot dot-alt"></span>
+      </div>
+      <div class="halo-ring ring-3"></div>
+
+      <span class="float-ornament o1" data-depth="24">✦</span>
+      <span class="float-ornament o2" data-depth="-20">✿</span>
+      <span class="float-ornament o3" data-depth="18">✧</span>
+      <span class="float-ornament o4" data-depth="-26">✦</span>
+    </div>
+
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+    <div class="hero-card-outer" id="heroCard">
+      <div class="shimmer-border" aria-hidden="true"></div>
+
+      <div class="hero-card">
+        <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
+        <div class="card-inner-frame" aria-hidden="true"></div>
+        <div class="card-corner top-left"></div>
+        <div class="card-corner bottom-right"></div>
+
+        <p class="hero-eyebrow reveal">A Heartfelt Tribute</p>
+
+        <h1 class="hero-title reveal">
+          <a href="#aai" class="name-link">Aai</a>
+          <span class="name-sep">&bull;</span>
+          <a href="#matoshree" class="name-link">Matoshree</a>
+          <span class="name-sep">&bull;</span>
+          <a href="#swati-mavshi" class="name-link">Swati Mavshi</a>
+          <span class="name-sep">&bull;</span>
+          <a href="#neha-mavshi" class="name-link">Neha Mavshi</a>
+        </h1>
+
+        <div class="hero-divider reveal">
+          <span class="divider-dot">✿</span>
+        </div>
+
+        <p class="hero-tagline reveal">
+          “The pillars of my life, my strength, and my forever home.”
+        </p>
+
+        <a href="#aai" class="hero-btn reveal" data-butterfly="true">
+          Explore Our Story <span class="btn-arrow">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint-text">Scroll to explore</span>
+      <span class="scroll-hint-line"></span>
+    </div>
+  </header>
+
+  <!-- 01. AAI'S DEDICATED TRIBUTE SECTION -->
+  <section class="tribute-section" id="aai">
+    <div class="section-aura" aria-hidden="true">
+      <div class="bokeh-orb sec-orb-1"></div>
+      <div class="bokeh-orb sec-orb-2"></div>
+      <div class="sec-ambient-layer" id="tributeAmbient"></div>
+    </div>
+
+    <div class="tribute-layout">
+
+      <!-- Left: Compact Written Letter Box -->
+      <div class="tribute-card">
+        <div class="card-inner-frame" aria-hidden="true"></div>
+
+        <div class="tribute-header-row">
+          <div class="mini-avatar-frame">
+            <img src="images/aai.jpg" alt="Aai" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder"><span>✿</span></div>
+          </div>
+          <div>
+            <p class="tribute-eyebrow">01 &bull; The Heart of Our Home</p>
+            <h2 class="tribute-title">Aai</h2>
+          </div>
+        </div>
+
+        <div class="tribute-divider"></div>
+
+        <p class="tribute-text">
+          Aai means a woman full of love and care. Let’s talk about my Aai—she is truly close to me because of the endless care she gives me. She often tells me things like, <span class="marathi-quote">"Tu shik jevdhe tula shikaichey, mi ahe pathishi."</span> (Study as much as you want, I am right behind you.) Those words mean so much to me. She also gifted me my very first phone. Whenever I visit her home in Dahanu, she always says, <span class="marathi-quote">"Tula kapde ghe, mast-mast shirts vagere ha mazhyakdun."</span> (Buy yourself nice clothes and shirts from my side.) That is her true love for her natu (grandson). Even my bulky physique is thanks to her care with food—she makes meals that help me gain weight quickly, like sheera and new breakfasts every single day (<span class="marathi-quote">roj sheera banvun denar, roj navin-navin nashta, sagle laad Aai kade</span>). Basically, <span class="marathi-quote">ashi ahe amchi Aai!</span>
+        </p>
+
+        <div class="card-actions">
+          <a href="#heroSection" class="back-top-btn">↑ Back to Top</a>
+          <a href="#matoshree" class="next-page-btn" data-butterfly="true">Next: Matoshree →</a>
+        </div>
+      </div>
+
+      <!-- Right: Marathi "आई" Title + 3-Photo Collage with Ambient Backlight -->
+      <div class="tribute-gallery-wrap">
+        <h3 class="marathi-gallery-title">
+          <span class="marathi-ornament">✿</span> आई <span class="marathi-ornament">✿</span>
+        </h3>
+
+        <div class="tribute-gallery">
+          <div class="gallery-slot tall">
+            <img src="images/aai2.jpg" alt="Aai memory 1" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/aai2.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/aai3.jpg" alt="Aai memory 2" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/aai3.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/aai4.jpg" alt="Aai memory 3" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/aai4.jpg</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02. MATOSHREE'S DEDICATED TRIBUTE SECTION (REVERSED LAYOUT) -->
+  <section class="tribute-section" id="matoshree">
+    <div class="section-aura" aria-hidden="true">
+      <div class="bokeh-orb sec-orb-1"></div>
+      <div class="bokeh-orb sec-orb-2"></div>
+      <div class="sec-ambient-layer tribute-ambient-extra"></div>
+    </div>
+
+    <div class="tribute-layout reverse-layout">
+
+      <!-- Left: Marathi "मातोश्री" Title + 3-Photo Collage with Ambient Backlight -->
+      <div class="tribute-gallery-wrap">
+        <h3 class="marathi-gallery-title">
+          <span class="marathi-ornament">✿</span> मातोश्री <span class="marathi-ornament">✿</span>
+        </h3>
+
+        <div class="tribute-gallery">
+          <div class="gallery-slot tall">
+            <img src="images/matoshree2.jpg" alt="Matoshree memory 1" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/matoshree2.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/matoshree3.jpg" alt="Matoshree memory 2" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/matoshree3.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/matoshree4.jpg" alt="Matoshree memory 3" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/matoshree4.jpg</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Compact Written Letter Box -->
+      <div class="tribute-card">
+        <div class="card-inner-frame" aria-hidden="true"></div>
+
+        <div class="tribute-header-row">
+          <div class="mini-avatar-frame">
+            <img src="images/matoshree.jpg" alt="Matoshree" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder"><span>✿</span></div>
+          </div>
+          <div>
+            <p class="tribute-eyebrow">02 &bull; My Strength &amp; Guiding Light</p>
+            <h2 class="tribute-title">Matoshree</h2>
+          </div>
+        </div>
+
+        <div class="tribute-divider"></div>
+
+        <p class="tribute-text">
+          Matoshree (<span class="marathi-quote">mazhi mummy</span>) is the best and most caring mother any child could ask for. She is beautiful, emotional, and deeply caring—even though she gets a little angry sometimes (<span class="marathi-quote">thode chidte pan</span>)! She takes great care of me and always fulfills my wishes. Whenever I want to buy something, she always gives me permission, and she is even going to gift me a new watch for my upcoming birthday! During exam time, whenever I come back from a paper—or even when I just return home from college—she always asks, <span class="marathi-quote">"Thakla ka baal?"</span> (Are you tired, child?) There are so many wonderful things to say about her, because she is truly the most beautiful person in my life.
+        </p>
+
+        <div class="card-actions">
+          <a href="#heroSection" class="back-top-btn">↑ Back to Top</a>
+          <a href="#swati-mavshi" class="next-page-btn" data-butterfly="true">Next: Swati Mavshi →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03. SWATI MAVSHI'S DEDICATED TRIBUTE SECTION -->
+  <section class="tribute-section" id="swati-mavshi">
+    <div class="section-aura" aria-hidden="true">
+      <div class="bokeh-orb sec-orb-1"></div>
+      <div class="bokeh-orb sec-orb-2"></div>
+      <div class="sec-ambient-layer tribute-ambient-extra"></div>
+    </div>
+
+    <div class="tribute-layout">
+
+      <!-- Left: Compact Written Letter Box -->
+      <div class="tribute-card">
+        <div class="card-inner-frame" aria-hidden="true"></div>
+
+        <div class="tribute-header-row">
+          <div class="mini-avatar-frame">
+            <img src="images/swati.jpg" alt="Swati Mavshi" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder"><span>✿</span></div>
+          </div>
+          <div>
+            <p class="tribute-eyebrow">03 &bull; Joy, Warmth &amp; Grace</p>
+            <h2 class="tribute-title">Swati Mavshi</h2>
+          </div>
+        </div>
+
+        <div class="tribute-divider"></div>
+
+        <p class="tribute-text">
+          A mavshi is said to be a second mother because she always treats you with so much love and care—and this is completely true for both of my mavshis. Swati Mavshi is such a sweet, joyful, and cheerful person; she always seems happy, which is the best part of her nature. I always look forward to visiting her home during vacations because time spent with Mavshi, Uncle, Nidhi, and Nidhan is always so full of happiness. Recently, I even pulled a prank on her! I told her, <span class="marathi-quote">"Mala ek mulgi avadtey"</span> (I like a girl), and showed her an AI-generated picture made with Gemini. Looking at the photo, she immediately asked, <span class="marathi-quote">"Sonu, khara sangtoy?"</span> (Sonu, are you telling the truth?) When I said, <span class="marathi-quote">"Ha Mavshi, khara!"</span> (Yes Mavshi, it's true!), she replied, <span class="marathi-quote">"Sonu, mazhi shappat ghe!"</span> (Sonu, swear on me!) It is always so much fun sharing things like this with her because of her friendly nature. And yes, I love both of my mavshis so much.
+        </p>
+
+        <div class="card-actions">
+          <a href="#heroSection" class="back-top-btn">↑ Back to Top</a>
+          <a href="#neha-mavshi" class="next-page-btn" data-butterfly="true">Next: Neha Mavshi →</a>
+        </div>
+      </div>
+
+      <!-- Right: Marathi "स्वाती मावशी" Title + 3-Photo Collage with Ambient Backlight -->
+      <div class="tribute-gallery-wrap">
+        <h3 class="marathi-gallery-title">
+          <span class="marathi-ornament">✿</span> स्वाती मावशी <span class="marathi-ornament">✿</span>
+        </h3>
+
+        <div class="tribute-gallery">
+          <div class="gallery-slot tall">
+            <img src="images/swati2.jpg" alt="Swati Mavshi memory 1" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/swati2.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/swati3.jpg" alt="Swati Mavshi memory 2" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/swati3.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/swati4.jpg" alt="Swati Mavshi memory 3" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/swati4.jpg</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04. NEHA MAVSHI'S DEDICATED TRIBUTE SECTION (REVERSED LAYOUT) -->
+  <section class="tribute-section" id="neha-mavshi">
+    <div class="section-aura" aria-hidden="true">
+      <div class="bokeh-orb sec-orb-1"></div>
+      <div class="bokeh-orb sec-orb-2"></div>
+      <div class="sec-ambient-layer tribute-ambient-extra"></div>
+    </div>
+
+    <div class="tribute-layout reverse-layout">
+
+      <!-- Left: Marathi "नेहा मावशी" Title + 3-Photo Collage with Ambient Backlight -->
+      <div class="tribute-gallery-wrap">
+        <h3 class="marathi-gallery-title">
+          <span class="marathi-ornament">✿</span> नेहा मावशी <span class="marathi-ornament">✿</span>
+        </h3>
+
+        <div class="tribute-gallery">
+          <div class="gallery-slot tall">
+            <img src="images/neha2.jpg" alt="Neha Mavshi memory 1" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/neha2.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/neha3.jpg" alt="Neha Mavshi memory 2" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/neha3.jpg</code></p>
+            </div>
+          </div>
+          <div class="gallery-slot">
+            <img src="images/neha4.jpg" alt="Neha Mavshi memory 3" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/neha4.jpg</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Compact Written Letter Box -->
+      <div class="tribute-card">
+        <div class="card-inner-frame" aria-hidden="true"></div>
+
+        <div class="tribute-header-row">
+          <div class="mini-avatar-frame">
+            <img src="images/neha.jpg" alt="Neha Mavshi" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder"><span>✿</span></div>
+          </div>
+          <div>
+            <p class="tribute-eyebrow">04 &bull; Love, Guidance &amp; Sweetness</p>
+            <h2 class="tribute-title">Neha Mavshi</h2>
+          </div>
+        </div>
+
+        <div class="tribute-divider"></div>
+
+        <p class="tribute-text">
+          Neha Mavshi is an emotional and deeply loving person. She is also an engineer; she stayed in Pune for her studies, and whenever she comes home now that she has a job, she always brings a gift for me—and I always know she will! Whenever I visit her home, she also fulfills all my cravings for burgers, pizza, and other treats. She always orders food for me and asks, <span class="marathi-quote">"Mag Sonu, kay khayla magvaycha?"</span> (So Sonu, what should we order to eat?) I am truly grateful for her loving nature and guidance, and I feel so lucky and happy to have two mavshis with such caring hearts.
+        </p>
+
+        <div class="card-actions">
+          <a href="#heroSection" class="back-top-btn">↑ Back to Top</a>
+          <a href="#memories" class="next-page-btn" data-butterfly="true">Next: Memories →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 05. CLOSING POLAROID MEMORIES GALLERY -->
+  <section class="polaroid-section" id="memories">
+    <div class="section-aura" aria-hidden="true">
+      <div class="bokeh-orb sec-orb-1"></div>
+      <div class="bokeh-orb sec-orb-2"></div>
+      <div class="sec-ambient-layer tribute-ambient-extra"></div>
+    </div>
+
+    <div class="polaroid-container">
+      <p class="tribute-eyebrow">Forever Grateful</p>
+      <h2 class="polaroid-heading">
+        <span class="marathi-ornament">✿</span> Our Cherished Moments <span class="marathi-ornament">✿</span>
+      </h2>
+      <p class="polaroid-subtitle">
+        Every laugh, blessing, and memory captured with the four pillars of my life.
+      </p>
+
+      <div class="polaroid-grid">
+        <!-- Polaroid 1 -->
+        <div class="polaroid-card tilt-1">
+          <div class="polaroid-photo-wrap">
+            <img src="images/memory1.jpg" alt="The" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/memory1.jpg</code></p>
+            </div>
+          </div>
+          <p class="polaroid-caption">The</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-card tilt-2">
+          <div class="polaroid-photo-wrap">
+            <img src="images/memory2.jpg" alt="Bond" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/memory2.jpg</code></p>
+            </div>
+          </div>
+          <p class="polaroid-caption">Bond</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-card tilt-3">
+          <div class="polaroid-photo-wrap">
+            <img src="images/memory3.jpg" alt="Of" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/memory3.jpg</code></p>
+            </div>
+          </div>
+          <p class="polaroid-caption">Of</p>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid-card tilt-4">
+          <div class="polaroid-photo-wrap">
+            <img src="images/memory4.jpg" alt="Love" class="tribute-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">
+              <span>✿</span>
+              <p><code>images/memory4.jpg</code></p>
+            </div>
+          </div>
+          <p class="polaroid-caption">Love</p>
+        </div>
+      </div>
+
+      <footer class="tribute-footer">
+        <p class="footer-signature">&mdash; Forever yours, Sonu</p>
+        <p class="footer-note">Made with endless love &amp; gratitude &hearts;</p>
+        <div class="footer-actions">
+          <button type="button" class="love-shower-btn" id="loveShowerBtn">Shower with Love &hearts;</button>
+          <button type="button" class="lantern-btn" id="lanternBtn">Release Lanterns &#x1FA94;</button>
+          <button type="button" class="replay-btn" id="replayIntroBtn">Replay Intro &#10022;</button>
+          <a href="#heroSection" class="back-top-btn footer-btn" data-butterfly="true">↑ Back to Top</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL WITH SLIDESHOW CONTROLS -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+    </div>
+
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
